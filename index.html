@@ -32,8 +32,8 @@
 
 <div class="container">
     <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLang('en')">English</button>
-        <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-ko" class="lang-btn" onclick="setLang('ko')">한국어</button>
     </div>
 
     <!-- English Content -->
@@ -46,7 +46,8 @@
             <p><strong>What is this?</strong> This tool helps you draw wires, cables, and pipes easily along a curve in the Unity Editor.</p>
             
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/vM6Tby9uAlI" allowfullscreen></iframe>
+                <!-- 본인의 영상 아이디 R96R8RIsr8g 가 적용되었습니다 -->
+                <iframe src="https://www.youtube.com/embed/R96R8RIsr8g" title="Spline Wire Tool Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
 
             <p><strong>Main Features:</strong></p>
@@ -75,7 +76,7 @@
             <p><strong>어떤 툴인가요?</strong> 유니티 에디터에서 선이나 케이블, 파이프 같은 것들을 곡선을 따라 쉽게 그릴 수 있게 도와주는 도구입니다.</p>
             
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/vM6Tby9uAlI" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/R96R8RIsr8g" title="Spline Wire Tool Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
 
             <p><strong>주요 기능:</strong></p>
@@ -97,11 +98,14 @@
 
 <script>
     function setLang(lang) {
+        // 모든 콘텐츠 숨기기
         document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
+        // 모든 버튼 비활성화
         document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
         
+        // 선택된 언어 표시 및 버튼 활성화
         document.getElementById(lang + '-content').classList.add('active');
-        event.currentTarget.classList.add('active');
+        document.getElementById('btn-' + lang).classList.add('active');
     }
 </script>
 
