@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhiteWorld Developer - Spline Wire Tool</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a1a; color: #dcdcdc; line-height: 1.6; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: #2c2c2c; padding: 40px; border-radius: 12px; border: 1px solid #3f3f3f; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        
+        .lang-switch { text-align: right; margin-bottom: 20px; }
+        .lang-btn { background: #444; color: white; border: 1px solid #666; padding: 8px 15px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .lang-btn.active { background: #ffca28; border-color: #ffca28; color: #1a1a1a; }
+
+        h1 { color: #81b1ff; border-bottom: 2px solid #3f3f3f; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #ffca28; margin-top: 30px; }
+        
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000; border-radius: 8px; margin: 20px 0; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        .project-box { background: #353535; padding: 25px; border-radius: 8px; margin: 20px 0; }
+        .feature-list { padding-left: 20px; }
+        
+        .contact-info { background: #333; padding: 25px; border-radius: 8px; border-left: 6px solid #ffca28; margin-top: 40px; }
+        .contact-info a { color: #81b1ff; font-weight: bold; text-decoration: none; }
+        
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('ko')">한국어</button>
+    </div>
+
+    <!-- English Content -->
+    <div id="en-content" class="lang-content active">
+        <h1>WhiteWorld Developer</h1>
+        <p>I am a Unity developer who likes to make tools that make game development easier and faster.</p>
+
+        <div class="project-box">
+            <h2>Spline Wire Tool</h2>
+            <p><strong>What is this?</strong> This tool helps you draw wires, cables, and pipes easily along a curve in the Unity Editor.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/vM6Tby9uAlI" allowfullscreen></iframe>
+            </div>
+
+            <p><strong>Main Features:</strong></p>
+            <ul class="feature-list">
+                <li>Draw wires instantly by clicking points.</li>
+                <li>Make cables follow any curve smoothly.</li>
+                <li>Easy controls like Blender (G to move, R to rotate).</li>
+                <li>Bake your wires into a single mesh for better performance.</li>
+            </ul>
+        </div>
+
+        <div class="contact-info">
+            <h2>Contact</h2>
+            <p>If you have any questions, feel free to send me an email.</p>
+            <p><strong>Email:</strong> <a href="mailto:bjjhj3841@gmail.com">bjjhj3841@gmail.com</a></p>
+        </div>
+    </div>
+
+    <!-- Korean Content -->
+    <div id="ko-content" class="lang-content">
+        <h1>WhiteWorld Developer</h1>
+        <p>게임 개발을 더 쉽고 빠르게 할 수 있도록 도와주는 유니티 툴들을 만들고 있습니다.</p>
+
+        <div class="project-box">
+            <h2>Spline Wire Tool (와이어 설치 도구)</h2>
+            <p><strong>어떤 툴인가요?</strong> 유니티 에디터에서 선이나 케이블, 파이프 같은 것들을 곡선을 따라 쉽게 그릴 수 있게 도와주는 도구입니다.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/vM6Tby9uAlI" allowfullscreen></iframe>
+            </div>
+
+            <p><strong>주요 기능:</strong></p>
+            <ul class="feature-list">
+                <li>클릭만으로 와이어를 즉시 생성할 수 있습니다.</li>
+                <li>곡선을 따라 케이블이 부드럽게 이어집니다.</li>
+                <li>블렌더처럼 편한 단축키(G 이동, R 회전)를 지원합니다.</li>
+                <li>최종 결과물을 하나의 메쉬로 합쳐서 성능을 아낄 수 있습니다.</li>
+            </ul>
+        </div>
+
+        <div class="contact-info">
+            <h2>연락처</h2>
+            <p>궁금한 점이 있으시면 아래 이메일로 편하게 연락주세요.</p>
+            <p><strong>이메일:</strong> <a href="mailto:bjjhj3841@gmail.com">bjjhj3841@gmail.com</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setLang(lang) {
+        document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(lang + '-content').classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
